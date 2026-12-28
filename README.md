@@ -36,6 +36,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Notice Beacon](controls/notice-beacon.mjs) — Dismiss and restore a sample notice with a physical warning jewel and focus return.
 - [Observation Wizard](controls/observation-wizard.mjs) — Complete three steps with required inputs, back navigation and a local plan summary.
 - [Plate Intake](controls/plate-intake.mjs) — Choose and decode a real local PNG, JPEG or WebP; preview and remove without upload.
+- [Pan Joystick](controls/pan-joystick.mjs) — Drag or use arrows to move a two-axis mechanical knob and read bounded coordinates.
+- [Alignment Tolerance](controls/alignment-tolerance.mjs) — Compute radial deviation from X/Y offsets and indicate whether it meets a chosen limit.
+- [Plate Comparison](controls/plate-comparison.mjs) — Reveal a contrast-processed original star image with a reversible physical divider.
 
 Target: 61 original controls. Current development builds are not final releases.
 
