@@ -74,5 +74,12 @@ Serve the repository via `python -m http.server 8000`. Run `node --test tests/*.
 ## Packaging
 `node scripts/prepare-packages.mjs /tmp/aerolite-build` prepares individual and umbrella npm package directories offline. Registry availability will be documented only after verification.
 
+## Installation and verification
+
+- [Individual and umbrella install commands](docs/package-catalog.md)
+- [Architecture](docs/architecture.md)
+- [Accessibility and interaction contract](docs/accessibility.md)
+- [Release verification](docs/release-verification.md)
+
 ## Rights and scope
 Original illustrative artwork; not real equipment or an astronomical measurement system. MIT code; see NOTICE.
