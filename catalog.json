@@ -256,6 +256,28 @@
     "tag": "aerolite-inspection-accordion",
     "name": "Inspection Accordion",
     "group": "Navigation",
-    "description": "Open and close independent inspection compartments with native keyboard disclosures."
+    "description": "Open and close independent inspection compartments with native keyboard disclosures.",
+    "revision": "2"
+  },
+  {
+    "slug": "record-sorter",
+    "tag": "aerolite-record-sorter",
+    "name": "Record Sorter",
+    "group": "Records",
+    "description": "Sort synthetic records by name or exposure, reverse order and see moving physical labels."
+  },
+  {
+    "slug": "page-counter",
+    "tag": "aerolite-page-counter",
+    "name": "Page Counter",
+    "group": "Navigation",
+    "description": "Navigate three pages of sample observation records with bounded previous and next actions."
+  },
+  {
+    "slug": "plate-file-queue",
+    "tag": "aerolite-plate-file-queue",
+    "name": "Plate File Queue",
+    "group": "Files",
+    "description": "Queue up to three local image file names, ignore invalid and duplicate files, and remove entries."
   }
 ]
