@@ -66,6 +66,7 @@ Original, independently packaged web components inspired by optical instruments 
 - [Text Direction](controls/text-direction.mjs) — Render actual text direction and logical start alignment in automatic, LTR or RTL modes.
 - [Motion Duration](controls/motion-duration.mjs) — Control real transition duration and reverse the pointer with reduced-motion support.
 - [Dock Transfer](controls/dock-transfer.mjs) — Move one sample plate between reader and storage with actual exclusive state.
+- [Record Terminal](controls/record-terminal.mjs) — Validate and save a local observation snapshot with an animated record cartridge.
 
 ## Local development
 Serve the repository via `python -m http.server 8000`. Run `node --test tests/*.test.mjs` for source checks. Each control is a self-contained native custom element module with embedded original WebP layers and no runtime dependencies.
