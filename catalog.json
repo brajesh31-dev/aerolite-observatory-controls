@@ -77,13 +77,36 @@
     "tag": "aerolite-session-notes",
     "name": "Session Notes",
     "group": "Records",
-    "description": "Record a local note, save, clear and undo with a hinged cover."
+    "description": "Record a local note, save, clear and undo with a hinged cover.",
+    "revision": "2"
   },
   {
     "slug": "coordinate-plate",
     "tag": "aerolite-coordinate-plate",
     "name": "Coordinate Plate",
     "group": "Records",
-    "description": "Validate right ascension and declination and copy the precise formatted coordinates."
+    "description": "Validate right ascension and declination and copy the precise formatted coordinates.",
+    "revision": "2"
+  },
+  {
+    "slug": "observation-date",
+    "tag": "aerolite-observation-date",
+    "name": "Observation Date",
+    "group": "Timing",
+    "description": "Step or choose an actual calendar date with leap-day and boundary handling."
+  },
+  {
+    "slug": "utc-offset-clock",
+    "tag": "aerolite-utc-offset-clock",
+    "name": "UTC Offset Clock",
+    "group": "Timing",
+    "description": "Convert UTC time to selected fixed offsets with dual pointers and day rollover."
+  },
+  {
+    "slug": "session-duration",
+    "tag": "aerolite-session-duration",
+    "name": "Session Duration",
+    "group": "Timing",
+    "description": "Calculate usable minutes for overnight sessions, subtract a break and reject invalid durations."
   }
 ]
