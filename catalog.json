@@ -4,7 +4,7 @@
     "tag": "aerolite-azimuth-bearing",
     "name": "Azimuth Bearing",
     "group": "Navigation",
-    "description": "A reversible mechanical compass needle with accurate 0\u2013359\u00b0 bearing and cardinal output.",
+    "description": "A reversible mechanical compass needle with accurate 0–359° bearing and cardinal output.",
     "revision": "2"
   },
   {
@@ -20,21 +20,21 @@
     "tag": "aerolite-focus-travel",
     "name": "Focus Travel",
     "group": "Optics",
-    "description": "A calibrated 0\u2013100 mm focus rail with moving carriage and keyboard control."
+    "description": "A calibrated 0–100 mm focus rail with moving carriage and keyboard control."
   },
   {
     "slug": "objective-selector",
     "tag": "aerolite-objective-selector",
     "name": "Objective Selector",
     "group": "Optics",
-    "description": "Select 10\u00d7, 25\u00d7 or 50\u00d7 and rotate the physical lens turret."
+    "description": "Select 10×, 25× or 50× and rotate the physical lens turret."
   },
   {
     "slug": "elevation-angle",
     "tag": "aerolite-elevation-angle",
     "name": "Elevation Angle",
     "group": "Navigation",
-    "description": "Enter or step a bounded 0\u201390\u00b0 elevation, with a moving precision arm."
+    "description": "Enter or step a bounded 0–90° elevation, with a moving precision arm."
   },
   {
     "slug": "observation-channels",
@@ -48,7 +48,7 @@
     "tag": "aerolite-exposure-timer",
     "name": "Exposure Timer",
     "group": "Timing",
-    "description": "A real 1\u2013120 second countdown with pause, resume, mechanical pointer and reset."
+    "description": "A real 1–120 second countdown with pause, resume, mechanical pointer and reset."
   },
   {
     "slug": "filter-wheel",
@@ -344,5 +344,26 @@
     "name": "Adjustment History",
     "group": "Records",
     "description": "Adjust a bounded value, undo/redo revisions and discard redo after a new change."
+  },
+  {
+    "slug": "calendar-span",
+    "tag": "aerolite-calendar-span",
+    "name": "Calendar Span",
+    "group": "Measurement",
+    "description": "Compute actual UTC calendar-day differences with leap-day and reversed-date handling."
+  },
+  {
+    "slug": "data-size",
+    "tag": "aerolite-data-size",
+    "name": "Data Size",
+    "group": "Measurement",
+    "description": "Convert exact byte counts to binary KiB, MiB, GiB or decimal MB."
+  },
+  {
+    "slug": "two-panel-split",
+    "tag": "aerolite-two-panel-split",
+    "name": "Two-panel Split",
+    "group": "Layout",
+    "description": "Resize a real two-pane console with bounded keyboard-accessible adjustment."
   }
 ]
