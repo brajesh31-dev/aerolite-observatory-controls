@@ -1,0 +1,2 @@
+# Architecture
+Each module registers a single custom element without dependencies. Images are embedded WebP URIs, with source WebPs preserved in assets. Native controls update actual optical/mechanical state; the catalogue is only a discovery surface. Reset is local and each module handles its own state. Reduced motion disables non-essential transitions. Packages use exactly the same source, and no registry action is performed by the offline package preparation script.
