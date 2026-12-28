@@ -161,6 +161,25 @@ try:
                     assert spectrum.get_by_role('status').inner_text()=='#000000'
                     for color in ('Red','Green','Blue'): spectrum.get_by_role('slider',name=color).press('End')
                     assert spectrum.get_by_role('status').inner_text()=='#FFFFFF'
+                if len(catalog)>=24:
+                    cal=page.locator('aerolite-caliper-unit-converter')
+                    assert cal.get_by_role('status').inner_text()=='25.5 mm · 1.004 in'
+                    cal.get_by_role('slider').press('End')
+                    assert cal.get_by_role('status').inner_text()=='150.0 mm · 5.906 in'
+                    cal.get_by_role('slider').press('Home')
+                    assert cal.get_by_role('status').inner_text()=='0.0 mm · 0.000 in'
+                    ratio=page.locator('aerolite-aperture-ratio')
+                    assert ratio.get_by_role('status').inner_text()=='f/8.00'
+                    ratio.get_by_label('Aperture mm').fill('200')
+                    assert ratio.get_by_role('status').inner_text()=='f/4.00'
+                    ratio.get_by_label('Aperture mm').fill('0')
+                    assert ratio.get_by_role('status').inner_text()=='Enter valid positive dimensions'
+                    fov=page.locator('aerolite-field-of-view')
+                    assert fov.get_by_role('status').inner_text()=='≈ 2.00°'
+                    fov.get_by_label('Magnification ×').fill('60')
+                    assert fov.get_by_role('status').inner_text()=='≈ 1.00°'
+                    fov.get_by_label('Magnification ×').fill('0')
+                    assert fov.get_by_role('status').inner_text()=='Enter a valid angle and magnification'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
