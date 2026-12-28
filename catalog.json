@@ -300,6 +300,28 @@
     "tag": "aerolite-reading-zoom",
     "name": "Reading Zoom",
     "group": "Accessibility",
-    "description": "Resize actual sample text from 12 to 28px with an articulated optical loupe."
+    "description": "Resize actual sample text from 12 to 28px with an articulated optical loupe.",
+    "revision": "2"
+  },
+  {
+    "slug": "inline-label-editor",
+    "tag": "aerolite-inline-label-editor",
+    "name": "Inline Label Editor",
+    "group": "Forms",
+    "description": "Edit a real local label with save, cancel, Escape and focus recovery."
+  },
+  {
+    "slug": "character-tally",
+    "tag": "aerolite-character-tally",
+    "name": "Character Tally",
+    "group": "Forms",
+    "description": "Count Unicode code points and whitespace-separated words in a local caption."
+  },
+  {
+    "slug": "sample-identifier-reveal",
+    "tag": "aerolite-sample-identifier-reveal",
+    "name": "Sample Identifier Reveal",
+    "group": "Accessibility",
+    "description": "Reveal or re-mask a fictional sample identifier using a moving shutter."
   }
 ]
