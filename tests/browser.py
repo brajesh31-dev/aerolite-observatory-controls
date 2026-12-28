@@ -237,6 +237,27 @@ try:
                     plate.get_by_role('button',name='Remove image').click()
                     assert plate.get_by_role('status').inner_text()=='No plate loaded'
                     assert not plate.locator('.preview').is_visible()
+                if len(catalog)>=33:
+                    pan=page.locator('aerolite-pan-joystick')
+                    pan.get_by_role('button').press('ArrowRight')
+                    assert pan.get_by_role('status').inner_text()=='X 10 · Y 0'
+                    pan.get_by_role('button').press('ArrowUp')
+                    assert pan.get_by_role('status').inner_text()=='X 10 · Y -10'
+                    pan.get_by_role('button').press('Home')
+                    assert pan.get_by_role('status').inner_text()=='X 0 · Y 0'
+                    align=page.locator('aerolite-alignment-tolerance')
+                    assert align.get_by_role('status').inner_text()=='5.00 · WITHIN LIMIT'
+                    align.get_by_label('Limit').fill('4')
+                    assert align.get_by_role('status').inner_text()=='5.00 · OUTSIDE LIMIT'
+                    align.get_by_label('X offset').fill('0')
+                    assert align.get_by_role('status').inner_text()=='4.00 · WITHIN LIMIT'
+                    compare=page.locator('aerolite-plate-comparison')
+                    compare.get_by_role('slider').press('End')
+                    assert compare.get_by_role('status').inner_text()=='100% processed'
+                    assert compare.locator('.compare').evaluate('(el)=>el.style.getPropertyValue("--reveal")')=='100%'
+                    compare.get_by_role('slider').press('Home')
+                    assert compare.get_by_role('status').inner_text()=='0% processed'
+                    assert compare.locator('.compare').evaluate('(el)=>el.style.getPropertyValue("--reveal")')=='0%'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
