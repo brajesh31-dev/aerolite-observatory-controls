@@ -386,5 +386,26 @@
     "name": "Aspect Ratio",
     "group": "Layout",
     "description": "Select four actual composition geometries in an optical viewfinder."
+  },
+  {
+    "slug": "observation-preset",
+    "tag": "aerolite-observation-preset",
+    "name": "Observation Preset",
+    "group": "Forms",
+    "description": "Apply coherent three-value presets and edit an actual custom setting."
+  },
+  {
+    "slug": "range-percentage",
+    "tag": "aerolite-range-percentage",
+    "name": "Range Percentage",
+    "group": "Measurement",
+    "description": "Calculate a value’s genuine percentage within bounded minimum and maximum."
+  },
+  {
+    "slug": "numeric-keypad",
+    "tag": "aerolite-numeric-keypad",
+    "name": "Numeric Keypad",
+    "group": "Forms",
+    "description": "Enter up to six local sample digits, preserve leading zeros, delete and clear."
   }
 ]
