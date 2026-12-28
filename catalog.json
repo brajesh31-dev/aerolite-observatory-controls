@@ -271,7 +271,8 @@
     "tag": "aerolite-page-counter",
     "name": "Page Counter",
     "group": "Navigation",
-    "description": "Navigate three pages of sample observation records with bounded previous and next actions."
+    "description": "Navigate three pages of sample observation records with bounded previous and next actions.",
+    "revision": "2"
   },
   {
     "slug": "plate-file-queue",
@@ -279,5 +280,26 @@
     "name": "Plate File Queue",
     "group": "Files",
     "description": "Queue up to three local image file names, ignore invalid and duplicate files, and remove entries."
+  },
+  {
+    "slug": "shortcut-recorder",
+    "tag": "aerolite-shortcut-recorder",
+    "name": "Shortcut Recorder",
+    "group": "Accessibility",
+    "description": "Record a local focused key combination; Escape cancels and Clear removes it."
+  },
+  {
+    "slug": "contrast-preview",
+    "tag": "aerolite-contrast-preview",
+    "name": "Contrast Preview",
+    "group": "Accessibility",
+    "description": "Calculate relative-luminance contrast and show the actual foreground/background combinations."
+  },
+  {
+    "slug": "reading-zoom",
+    "tag": "aerolite-reading-zoom",
+    "name": "Reading Zoom",
+    "group": "Accessibility",
+    "description": "Resize actual sample text from 12 to 28px with an articulated optical loupe."
   }
 ]
