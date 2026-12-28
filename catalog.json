@@ -215,5 +215,26 @@
     "name": "Plate Intake",
     "group": "Files",
     "description": "Choose and decode a real local PNG, JPEG or WebP; preview and remove without upload."
+  },
+  {
+    "slug": "pan-joystick",
+    "tag": "aerolite-pan-joystick",
+    "name": "Pan Joystick",
+    "group": "Navigation",
+    "description": "Drag or use arrows to move a two-axis mechanical knob and read bounded coordinates."
+  },
+  {
+    "slug": "alignment-tolerance",
+    "tag": "aerolite-alignment-tolerance",
+    "name": "Alignment Tolerance",
+    "group": "Measurement",
+    "description": "Compute radial deviation from X/Y offsets and indicate whether it meets a chosen limit."
+  },
+  {
+    "slug": "plate-comparison",
+    "tag": "aerolite-plate-comparison",
+    "name": "Plate Comparison",
+    "group": "Optics",
+    "description": "Reveal a contrast-processed original star image with a reversible physical divider."
   }
 ]
