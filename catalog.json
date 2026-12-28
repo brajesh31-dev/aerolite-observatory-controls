@@ -365,5 +365,26 @@
     "name": "Two-panel Split",
     "group": "Layout",
     "description": "Resize a real two-pane console with bounded keyboard-accessible adjustment."
+  },
+  {
+    "slug": "reading-progress",
+    "tag": "aerolite-reading-progress",
+    "name": "Reading Progress",
+    "group": "Accessibility",
+    "description": "Track real local reading scroll with a moving carriage and reversible navigation."
+  },
+  {
+    "slug": "theme-selector",
+    "tag": "aerolite-theme-selector",
+    "name": "Theme Selector",
+    "group": "Accessibility",
+    "description": "Switch an actual local preview between day and night palettes."
+  },
+  {
+    "slug": "aspect-ratio",
+    "tag": "aerolite-aspect-ratio",
+    "name": "Aspect Ratio",
+    "group": "Layout",
+    "description": "Select four actual composition geometries in an optical viewfinder."
   }
 ]
