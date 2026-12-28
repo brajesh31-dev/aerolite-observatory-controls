@@ -130,5 +130,26 @@
     "name": "Observation Export",
     "group": "Records",
     "description": "Download real sample JSON or CSV records, with optional notes and cartridge movement."
+  },
+  {
+    "slug": "exposure-bracket",
+    "tag": "aerolite-exposure-bracket",
+    "name": "Exposure Bracket",
+    "group": "Optics",
+    "description": "Calculate three exposure times from a base duration and EV separation."
+  },
+  {
+    "slug": "optical-magnifier",
+    "tag": "aerolite-optical-magnifier",
+    "name": "Optical Magnifier",
+    "group": "Optics",
+    "description": "Inspect an original star image through a real movable and adjustable zoom lens."
+  },
+  {
+    "slug": "spectral-balance",
+    "tag": "aerolite-spectral-balance",
+    "name": "Spectral Balance",
+    "group": "Optics",
+    "description": "Mix three channels accurately and view the resulting hex color in glass."
   }
 ]
