@@ -349,6 +349,30 @@ try:
                     assert sample.get_by_role('status').inner_text()=='OBS-7F-LUNA'
                     sample.get_by_role('button',name='Hide sample').click()
                     assert sample.get_by_role('status').inner_text()=='•••-••-••••'
+                if len(catalog)>=48:
+                    csv=page.locator('aerolite-csv-sample-intake')
+                    csv.locator('input[type=file]').set_input_files({'name':'observations.csv','mimeType':'text/csv','buffer':b'target,seconds\nVega,30\nAltair,45\n'})
+                    page.wait_for_function("document.querySelector('aerolite-csv-sample-intake').shadowRoot.querySelector('output').textContent==='2 records · 75.00s total'")
+                    csv.locator('input[type=file]').set_input_files({'name':'bad.csv','mimeType':'text/csv','buffer':b'target,seconds\nVega,wrong\n'})
+                    page.wait_for_function("document.querySelector('aerolite-csv-sample-intake').shadowRoot.querySelector('output').textContent==='Invalid CSV; existing records preserved'")
+                    assert 'Altair' in csv.locator('.records').inner_text()
+                    angle=page.locator('aerolite-angle-register')
+                    assert angle.get_by_role('status').inner_text()=='−23° 30′ 00″'
+                    angle.get_by_role('spinbutton').fill('179.999999')
+                    assert angle.get_by_role('status').inner_text()=='180° 00′ 00″'
+                    angle.get_by_role('spinbutton').fill('181')
+                    assert angle.get_by_role('status').inner_text()=='Enter −180° to 180°'
+                    history=page.locator('aerolite-adjustment-history')
+                    history.get_by_role('button',name='+5',exact=True).click()
+                    assert history.get_by_role('status').inner_text()=='55 · revision 2 of 2'
+                    history.get_by_role('button',name='Undo').click()
+                    assert history.get_by_role('status').inner_text()=='50 · revision 1 of 2'
+                    history.get_by_role('button',name='Redo').click()
+                    assert history.get_by_role('status').inner_text()=='55 · revision 2 of 2'
+                    history.get_by_role('button',name='Undo').click()
+                    history.get_by_role('button',name='−5',exact=True).click()
+                    assert history.get_by_role('status').inner_text()=='45 · revision 2 of 2'
+                    assert history.get_by_role('button',name='Redo').is_disabled()
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
