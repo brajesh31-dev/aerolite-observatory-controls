@@ -57,6 +57,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Calendar Span](controls/calendar-span.mjs) — Compute actual UTC calendar-day differences with leap-day and reversed-date handling.
 - [Data Size](controls/data-size.mjs) — Convert exact byte counts to binary KiB, MiB, GiB or decimal MB.
 - [Two-panel Split](controls/two-panel-split.mjs) — Resize a real two-pane console with bounded keyboard-accessible adjustment.
+- [Reading Progress](controls/reading-progress.mjs) — Track real local reading scroll with a moving carriage and reversible navigation.
+- [Theme Selector](controls/theme-selector.mjs) — Switch an actual local preview between day and night palettes.
+- [Aspect Ratio](controls/aspect-ratio.mjs) — Select four actual composition geometries in an optical viewfinder.
 
 ## Local development
 Serve the repository via `python -m http.server 8000`. Run `node --test tests/*.test.mjs` for source checks. Each control is a self-contained native custom element module with embedded original WebP layers and no runtime dependencies.
