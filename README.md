@@ -33,6 +33,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Focus Lock](controls/focus-lock.mjs) — Lock and unlock a fine-focus slider with a physical latch and retained value.
 - [Target Range](controls/target-range.mjs) — Adjust bounded minimum and maximum angles with two independently moving stops.
 - [Observation Mode Tabs](controls/observation-mode-tabs.mjs) — Switch distinct content panels using three illuminated modes and keyboard navigation.
+- [Notice Beacon](controls/notice-beacon.mjs) — Dismiss and restore a sample notice with a physical warning jewel and focus return.
+- [Observation Wizard](controls/observation-wizard.mjs) — Complete three steps with required inputs, back navigation and a local plan summary.
+- [Plate Intake](controls/plate-intake.mjs) — Choose and decode a real local PNG, JPEG or WebP; preview and remove without upload.
 
 Target: 61 original controls. Current development builds are not final releases.
 
