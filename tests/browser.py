@@ -392,6 +392,24 @@ try:
                     assert split.locator('.panes').evaluate("(el)=>el.style.gridTemplateColumns")=='80% 20%'
                     split.get_by_role('slider').press('Home')
                     assert split.get_by_role('status').inner_text()=='20% left · 80% right'
+                if len(catalog)>=54:
+                    reading=page.locator('aerolite-reading-progress')
+                    reading.get_by_role('button',name='Last note').click()
+                    assert reading.get_by_role('status').inner_text()=='100% read'
+                    reading.get_by_role('button',name='First note').click()
+                    assert reading.get_by_role('status').inner_text()=='0% read'
+                    theme=page.locator('aerolite-theme-selector')
+                    theme.get_by_role('radio',name='Night').check()
+                    assert theme.get_by_role('status').inner_text()=='Night preview'
+                    assert theme.locator('.preview').evaluate("(el)=>el.classList.contains('night')")
+                    theme.get_by_role('radio',name='Day').check()
+                    assert theme.get_by_role('status').inner_text()=='Day preview'
+                    ratio=page.locator('aerolite-aspect-ratio')
+                    ratio.get_by_role('button',name='9:16').click()
+                    assert ratio.get_by_role('status').inner_text()=='9:16 · portrait'
+                    assert ratio.locator('.ratio').evaluate("(el)=>el.style.aspectRatio")=='9 / 16'
+                    ratio.get_by_role('button',name='1:1').click()
+                    assert ratio.get_by_role('status').inner_text()=='1:1 · square'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
