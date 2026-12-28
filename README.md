@@ -63,6 +63,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Observation Preset](controls/observation-preset.mjs) — Apply coherent three-value presets and edit an actual custom setting.
 - [Range Percentage](controls/range-percentage.mjs) — Calculate a value’s genuine percentage within bounded minimum and maximum.
 - [Numeric Keypad](controls/numeric-keypad.mjs) — Enter up to six local sample digits, preserve leading zeros, delete and clear.
+- [Text Direction](controls/text-direction.mjs) — Render actual text direction and logical start alignment in automatic, LTR or RTL modes.
+- [Motion Duration](controls/motion-duration.mjs) — Control real transition duration and reverse the pointer with reduced-motion support.
+- [Dock Transfer](controls/dock-transfer.mjs) — Move one sample plate between reader and storage with actual exclusive state.
 
 ## Local development
 Serve the repository via `python -m http.server 8000`. Run `node --test tests/*.test.mjs` for source checks. Each control is a self-contained native custom element module with embedded original WebP layers and no runtime dependencies.
