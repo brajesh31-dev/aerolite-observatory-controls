@@ -1,0 +1,2 @@
+# Aerolite Observatory Controls
+Standalone original visual UI controls: see catalog.json, controls/*.mjs and SKILL.md. No runtime dependencies, no physical equipment interface, no copied artwork. Start with README.md; see docs/architecture.md and tests/.
