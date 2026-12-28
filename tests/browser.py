@@ -70,6 +70,31 @@ try:
                     sky.get_by_role('button').press('ArrowLeft');assert sky.get_by_role('status').inner_text()=='X 3 · Y 3'
                     sky.get_by_role('button').press('ArrowUp');assert sky.get_by_role('status').inner_text()=='X 3 · Y 2'
                     sky.get_by_role('button').press('Home');assert sky.get_by_role('status').inner_text()=='X 3 · Y 3'
+                if len(catalog)>=12:
+                    search=page.locator('aerolite-star-catalogue-search')
+                    search.get_by_role('searchbox').fill('veg')
+                    assert search.get_by_role('status').inner_text()=='1 match'
+                    search.get_by_role('button',name='Vega').click()
+                    assert search.get_by_role('status').inner_text()=='Vega selected'
+                    search.get_by_role('searchbox').fill('unknown')
+                    assert search.get_by_role('status').inner_text()=='0 matches'
+                    note=page.locator('aerolite-session-notes')
+                    note.get_by_role('textbox').fill('Clear sky')
+                    note.get_by_role('button',name='Save',exact=True).click()
+                    assert note.get_by_role('status').inner_text()=='Saved note · 9 characters'
+                    note.get_by_role('button',name='Clear',exact=True).click()
+                    assert note.get_by_role('textbox').input_value()==''
+                    note.get_by_role('button',name='Undo',exact=True).click()
+                    assert note.get_by_role('textbox').input_value()=='Clear sky'
+                    coord=page.locator('aerolite-coordinate-plate')
+                    coord.get_by_label('RA hours').fill('24')
+                    assert coord.get_by_role('button').is_disabled()
+                    coord.get_by_label('RA hours').fill('12.75')
+                    coord.get_by_label('Declination °').fill('10.25')
+                    context.grant_permissions(['clipboard-read','clipboard-write'])
+                    coord.get_by_role('button').click()
+                    page.wait_for_function("document.querySelector('aerolite-coordinate-plate').shadowRoot.querySelector('output').textContent.startsWith('Copied:')")
+                    assert page.evaluate('navigator.clipboard.readText()')=='RA 12.75h · DEC +10.25°'
                 page.get_by_role('searchbox').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
