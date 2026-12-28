@@ -328,6 +328,27 @@ try:
                     assert zoom.get_by_role('status').inner_text()=='28 px'
                     zoom.get_by_role('slider').press('Home')
                     assert zoom.get_by_role('status').inner_text()=='12 px'
+                if len(catalog)>=45:
+                    editor=page.locator('aerolite-inline-label-editor')
+                    editor.get_by_role('button',name='Edit label').click()
+                    editor.get_by_role('textbox').fill('Vega session')
+                    editor.get_by_role('textbox').press('Enter')
+                    assert editor.get_by_role('status').inner_text()=='Saved: Vega session'
+                    editor.get_by_role('button',name='Edit label').click()
+                    editor.get_by_role('textbox').fill('Discard this')
+                    editor.get_by_role('textbox').press('Escape')
+                    assert editor.get_by_role('status').inner_text()=='Vega session'
+                    tally=page.locator('aerolite-character-tally')
+                    tally.get_by_role('textbox').fill('A 🌙')
+                    assert tally.get_by_role('status').inner_text()=='3 characters · 2 words'
+                    tally.get_by_role('textbox').fill('')
+                    assert tally.get_by_role('status').inner_text()=='0 characters · 0 words'
+                    sample=page.locator('aerolite-sample-identifier-reveal')
+                    assert sample.get_by_role('status').inner_text()=='•••-••-••••'
+                    sample.get_by_role('button',name='Reveal sample').click()
+                    assert sample.get_by_role('status').inner_text()=='OBS-7F-LUNA'
+                    sample.get_by_role('button',name='Hide sample').click()
+                    assert sample.get_by_role('status').inner_text()=='•••-••-••••'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
