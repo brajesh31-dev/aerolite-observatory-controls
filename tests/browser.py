@@ -281,6 +281,32 @@ try:
                     page.wait_for_function("document.querySelector('aerolite-inspection-accordion').shadowRoot.querySelector('output').textContent==='2 compartments open'")
                     accordion.locator('summary').first.press('Enter')
                     page.wait_for_function("document.querySelector('aerolite-inspection-accordion').shadowRoot.querySelector('output').textContent==='1 compartment open'")
+                if len(catalog)>=39:
+                    sorter=page.locator('aerolite-record-sorter')
+                    assert sorter.get_by_role('status').inner_text()=='Altair → Rigel → Vega'
+                    sorter.get_by_role('combobox').select_option('seconds')
+                    assert sorter.get_by_role('status').inner_text()=='Rigel → Vega → Altair'
+                    sorter.get_by_role('button',name='Reverse sort order').click()
+                    assert sorter.get_by_role('status').inner_text()=='Altair → Vega → Rigel'
+                    pages=page.locator('aerolite-page-counter')
+                    assert pages.get_by_role('button',name='Previous page').is_disabled()
+                    pages.get_by_role('button',name='Next page').click()
+                    assert pages.get_by_role('status').inner_text()=='Page 2 of 3'
+                    assert 'Polaris' in pages.locator('.records').inner_text()
+                    pages.get_by_role('button',name='3',exact=True).click()
+                    assert pages.get_by_role('button',name='Next page').is_disabled()
+                    assert 'Deneb' in pages.locator('.records').inner_text()
+                    pages.get_by_role('button',name='Previous page').click()
+                    assert pages.get_by_role('status').inner_text()=='Page 2 of 3'
+                    q=page.locator('aerolite-plate-file-queue')
+                    q.locator('input[type=file]').set_input_files([root/'assets/sky-field.webp',root/'assets/dome-frame.webp'])
+                    assert q.get_by_role('status').inner_text()=='2 of 3 queued'
+                    q.locator('input[type=file]').set_input_files([root/'assets/sky-field.webp'])
+                    assert q.get_by_role('status').inner_text()=='2 of 3 queued · 1 ignored'
+                    q.locator('input[type=file]').set_input_files([root/'assets/azimuth-dial.webp',root/'assets/azimuth-needle.webp'])
+                    assert q.get_by_role('status').inner_text()=='3 of 3 queued · 1 ignored'
+                    q.get_by_role('button',name='Remove sky-field.webp').click()
+                    assert q.get_by_role('status').inner_text()=='2 of 3 queued'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
