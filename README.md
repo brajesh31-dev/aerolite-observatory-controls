@@ -27,6 +27,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Exposure Bracket](controls/exposure-bracket.mjs) — Calculate three exposure times from a base duration and EV separation.
 - [Optical Magnifier](controls/optical-magnifier.mjs) — Inspect an original star image through a real movable and adjustable zoom lens.
 - [Spectral Balance](controls/spectral-balance.mjs) — Mix three channels accurately and view the resulting hex color in glass.
+- [Caliper Unit Converter](controls/caliper-unit-converter.mjs) — Move a precision jaw, convert millimeters to inches and reverse across bounded values.
+- [Aperture Ratio](controls/aperture-ratio.mjs) — Calculate focal ratio from focal length and aperture, with a moving iris visualization.
+- [Field of View](controls/field-of-view.mjs) — Estimate true angular field from apparent angle and magnification, with moving reticle.
 
 Target: 61 original controls. Current development builds are not final releases.
 
