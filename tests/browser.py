@@ -95,6 +95,28 @@ try:
                     coord.get_by_role('button').click()
                     page.wait_for_function("document.querySelector('aerolite-coordinate-plate').shadowRoot.querySelector('output').textContent.startsWith('Copied:')")
                     assert page.evaluate('navigator.clipboard.readText()')=='RA 12.75h · DEC +10.25°'
+                if len(catalog)>=15:
+                    date=page.locator('aerolite-observation-date')
+                    date.locator('input').fill('2028-02-28')
+                    date.get_by_role('button',name='Next day').click()
+                    assert date.get_by_role('status').inner_text()=='2028-02-29'
+                    date.get_by_role('button',name='Next day').click()
+                    assert date.get_by_role('status').inner_text()=='2028-03-01'
+                    date.get_by_role('button',name='Previous day').click()
+                    assert date.get_by_role('status').inner_text()=='2028-02-29'
+                    offset=page.locator('aerolite-utc-offset-clock')
+                    assert offset.get_by_role('status').inner_text()=='00:00 · next day'
+                    offset.get_by_label('UTC time').fill('02:15')
+                    offset.get_by_label('UTC offset').select_option('-480')
+                    assert offset.get_by_role('status').inner_text()=='18:15 · previous day'
+                    offset.get_by_label('UTC offset').select_option('345')
+                    assert offset.get_by_role('status').inner_text()=='08:00 · same day'
+                    duration=page.locator('aerolite-session-duration')
+                    assert duration.get_by_role('status').inner_text()=='3h 45m · usable'
+                    duration.get_by_label('Break (min)').fill('250')
+                    assert duration.get_by_role('status').inner_text()=='Break exceeds session'
+                    duration.get_by_label('Break (min)').fill('30')
+                    assert duration.get_by_role('status').inner_text()=='3h 30m · usable'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
