@@ -1,0 +1,5 @@
+[
+ {"slug":"azimuth-bearing","tag":"aerolite-azimuth-bearing","name":"Azimuth Bearing","group":"Navigation","description":"A reversible mechanical compass needle with accurate 0–359° bearing and cardinal output."},
+ {"slug":"dome-aperture","tag":"aerolite-dome-aperture","name":"Dome Aperture","group":"Mechanisms","description":"An interruptible shutter mechanism with open and closed states."},
+ {"slug":"focus-travel","tag":"aerolite-focus-travel","name":"Focus Travel","group":"Optics","description":"A calibrated 0–100 mm focus rail with moving carriage and keyboard control."}
+]
