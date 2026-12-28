@@ -24,6 +24,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Observation Checklist](controls/observation-checklist.mjs) — Three individually tracked tasks with a native mixed-state master and lit indicators.
 - [Target Priority](controls/target-priority.mjs) — Reorder three sample targets with actual moving tokens and bounded up/down actions.
 - [Observation Export](controls/observation-export.mjs) — Download real sample JSON or CSV records, with optional notes and cartridge movement.
+- [Exposure Bracket](controls/exposure-bracket.mjs) — Calculate three exposure times from a base duration and EV separation.
+- [Optical Magnifier](controls/optical-magnifier.mjs) — Inspect an original star image through a real movable and adjustable zoom lens.
+- [Spectral Balance](controls/spectral-balance.mjs) — Mix three channels accurately and view the resulting hex color in glass.
 
 Target: 61 original controls. Current development builds are not final releases.
 
