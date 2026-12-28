@@ -410,6 +410,29 @@ try:
                     assert ratio.locator('.ratio').evaluate("(el)=>el.style.aspectRatio")=='9 / 16'
                     ratio.get_by_role('button',name='1:1').click()
                     assert ratio.get_by_role('status').inner_text()=='1:1 · square'
+                if len(catalog)>=57:
+                    preset=page.locator('aerolite-observation-preset')
+                    preset.get_by_role('button',name='Capture').click()
+                    assert preset.get_by_role('status').inner_text()=='Capture · 75 / 60 / 8'
+                    preset.get_by_label('Gain').fill('7')
+                    assert preset.get_by_role('status').inner_text()=='Custom · 75 / 60 / 7'
+                    preset.get_by_role('button',name='Survey').click()
+                    assert preset.get_by_role('status').inner_text()=='Survey · 25 / 15 / 2'
+                    percent=page.locator('aerolite-range-percentage')
+                    percent.get_by_label('Current').fill('80')
+                    assert percent.get_by_role('status').inner_text()=='100.00% of range'
+                    percent.get_by_label('Current').fill('20')
+                    assert percent.get_by_role('status').inner_text()=='0.00% of range'
+                    percent.get_by_label('Maximum').fill('20')
+                    assert 'minimum < maximum' in percent.get_by_role('status').inner_text()
+                    keypad=page.locator('aerolite-numeric-keypad')
+                    for digit in '001234': keypad.get_by_role('button',name=digit,exact=True).click()
+                    assert keypad.get_by_role('status').inner_text()=='001234 · 6/6 digits'
+                    assert keypad.get_by_role('button',name='5',exact=True).is_disabled()
+                    keypad.get_by_role('button',name='Delete').click()
+                    assert keypad.get_by_role('status').inner_text()=='00123 · 5/6 digits'
+                    keypad.get_by_role('button',name='Clear').click()
+                    assert keypad.get_by_role('status').inner_text()=='No digits'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
