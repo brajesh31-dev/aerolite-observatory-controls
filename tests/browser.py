@@ -373,6 +373,25 @@ try:
                     history.get_by_role('button',name='−5',exact=True).click()
                     assert history.get_by_role('status').inner_text()=='45 · revision 2 of 2'
                     assert history.get_by_role('button',name='Redo').is_disabled()
+                if len(catalog)>=51:
+                    cal=page.locator('aerolite-calendar-span')
+                    assert cal.get_by_role('status').inner_text()=='1 day'
+                    cal.get_by_label('End date').fill('2028-03-01')
+                    assert cal.get_by_role('status').inner_text()=='2 days'
+                    cal.get_by_label('End date').fill('2028-02-27')
+                    assert 'on or after' in cal.get_by_role('status').inner_text()
+                    size=page.locator('aerolite-data-size')
+                    assert size.get_by_role('status').inner_text()=='1 MiB'
+                    size.get_by_label('Output unit').select_option('1024')
+                    assert size.get_by_role('status').inner_text()=='1024 KiB'
+                    size.get_by_label('Bytes').fill('-1')
+                    assert 'nonnegative' in size.get_by_role('status').inner_text()
+                    split=page.locator('aerolite-two-panel-split')
+                    split.get_by_role('slider').press('End')
+                    assert split.get_by_role('status').inner_text()=='80% left · 20% right'
+                    assert split.locator('.panes').evaluate("(el)=>el.style.gridTemplateColumns")=='80% 20%'
+                    split.get_by_role('slider').press('Home')
+                    assert split.get_by_role('status').inner_text()=='20% left · 80% right'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
