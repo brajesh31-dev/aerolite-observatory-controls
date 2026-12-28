@@ -51,6 +51,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Inline Label Editor](controls/inline-label-editor.mjs) — Edit a real local label with save, cancel, Escape and focus recovery.
 - [Character Tally](controls/character-tally.mjs) — Count Unicode code points and whitespace-separated words in a local caption.
 - [Sample Identifier Reveal](controls/sample-identifier-reveal.mjs) — Reveal or re-mask a fictional sample identifier using a moving shutter.
+- [CSV Sample Intake](controls/csv-sample-intake.mjs) — Parse real local two-column target/seconds CSV, summarize records and preserve data on errors.
+- [Angle Register](controls/angle-register.mjs) — Convert signed decimal degrees to degrees, arcminutes and rounded arcseconds.
+- [Adjustment History](controls/adjustment-history.mjs) — Adjust a bounded value, undo/redo revisions and discard redo after a new change.
 
 Target: 61 original controls. Current development builds are not final releases.
 
