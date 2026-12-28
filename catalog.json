@@ -107,6 +107,28 @@
     "tag": "aerolite-session-duration",
     "name": "Session Duration",
     "group": "Timing",
-    "description": "Calculate usable minutes for overnight sessions, subtract a break and reject invalid durations."
+    "description": "Calculate usable minutes for overnight sessions, subtract a break and reject invalid durations.",
+    "revision": "2"
+  },
+  {
+    "slug": "observation-checklist",
+    "tag": "aerolite-observation-checklist",
+    "name": "Observation Checklist",
+    "group": "Records",
+    "description": "Three individually tracked tasks with a native mixed-state master and lit indicators."
+  },
+  {
+    "slug": "target-priority",
+    "tag": "aerolite-target-priority",
+    "name": "Target Priority",
+    "group": "Records",
+    "description": "Reorder three sample targets with actual moving tokens and bounded up/down actions."
+  },
+  {
+    "slug": "observation-export",
+    "tag": "aerolite-observation-export",
+    "name": "Observation Export",
+    "group": "Records",
+    "description": "Download real sample JSON or CSV records, with optional notes and cartridge movement."
   }
 ]
