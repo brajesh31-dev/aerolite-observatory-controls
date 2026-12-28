@@ -150,6 +150,28 @@
     "tag": "aerolite-spectral-balance",
     "name": "Spectral Balance",
     "group": "Optics",
-    "description": "Mix three channels accurately and view the resulting hex color in glass."
+    "description": "Mix three channels accurately and view the resulting hex color in glass.",
+    "revision": "2"
+  },
+  {
+    "slug": "caliper-unit-converter",
+    "tag": "aerolite-caliper-unit-converter",
+    "name": "Caliper Unit Converter",
+    "group": "Measurement",
+    "description": "Move a precision jaw, convert millimeters to inches and reverse across bounded values."
+  },
+  {
+    "slug": "aperture-ratio",
+    "tag": "aerolite-aperture-ratio",
+    "name": "Aperture Ratio",
+    "group": "Measurement",
+    "description": "Calculate focal ratio from focal length and aperture, with a moving iris visualization."
+  },
+  {
+    "slug": "field-of-view",
+    "tag": "aerolite-field-of-view",
+    "name": "Field of View",
+    "group": "Measurement",
+    "description": "Estimate true angular field from apparent angle and magnification, with moving reticle."
   }
 ]
