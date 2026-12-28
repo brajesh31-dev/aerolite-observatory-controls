@@ -42,5 +42,26 @@
     "name": "Observation Channels",
     "group": "Mechanisms",
     "description": "Toggle four independent channels, with illuminated state indicators and live count."
+  },
+  {
+    "slug": "exposure-timer",
+    "tag": "aerolite-exposure-timer",
+    "name": "Exposure Timer",
+    "group": "Timing",
+    "description": "A real 1\u2013120 second countdown with pause, resume, mechanical pointer and reset."
+  },
+  {
+    "slug": "filter-wheel",
+    "tag": "aerolite-filter-wheel",
+    "name": "Filter Wheel",
+    "group": "Optics",
+    "description": "Rotate the four-position holder and preview amber, blue, green or clear filter glass."
+  },
+  {
+    "slug": "sky-tile-navigator",
+    "tag": "aerolite-sky-tile-navigator",
+    "name": "Sky Tile Navigator",
+    "group": "Navigation",
+    "description": "Move the optical finder across seven-by-seven coordinates with pointer or keyboard."
   }
 ]
