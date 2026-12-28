@@ -258,6 +258,29 @@ try:
                     compare.get_by_role('slider').press('Home')
                     assert compare.get_by_role('status').inner_text()=='0% processed'
                     assert compare.locator('.compare').evaluate('(el)=>el.style.getPropertyValue("--reveal")')=='0%'
+                if len(catalog)>=36:
+                    tags=page.locator('aerolite-session-tag-editor')
+                    tags.get_by_role('textbox').fill('night')
+                    tags.get_by_role('textbox').press('Enter')
+                    assert tags.get_by_role('status').inner_text()=='2 tags'
+                    tags.get_by_role('textbox').fill('NIGHT')
+                    tags.get_by_role('button',name='Add').click()
+                    assert tags.get_by_role('status').inner_text()=='Tag already exists'
+                    tags.get_by_role('button',name='Remove night').click()
+                    assert tags.get_by_role('status').inner_text()=='1 tag'
+                    cmd=page.locator('aerolite-command-palette')
+                    cmd.get_by_role('searchbox').fill('track')
+                    cmd.get_by_role('searchbox').press('ArrowDown')
+                    cmd.get_by_role('button',name='Track mode').press('Enter')
+                    assert cmd.get_by_role('status').inner_text()=='Tracking preview selected'
+                    cmd.get_by_role('searchbox').fill('xyz')
+                    assert cmd.get_by_role('status').inner_text().startswith('0 commands')
+                    accordion=page.locator('aerolite-inspection-accordion')
+                    accordion.locator('summary').first.press('Enter')
+                    accordion.locator('summary').nth(1).press('Enter')
+                    page.wait_for_function("document.querySelector('aerolite-inspection-accordion').shadowRoot.querySelector('output').textContent==='2 compartments open'")
+                    accordion.locator('summary').first.press('Enter')
+                    page.wait_for_function("document.querySelector('aerolite-inspection-accordion').shadowRoot.querySelector('output').textContent==='1 compartment open'")
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
