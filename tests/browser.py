@@ -180,6 +180,31 @@ try:
                     assert fov.get_by_role('status').inner_text()=='≈ 1.00°'
                     fov.get_by_label('Magnification ×').fill('0')
                     assert fov.get_by_role('status').inner_text()=='Enter a valid angle and magnification'
+                if len(catalog)>=27:
+                    lock=page.locator('aerolite-focus-lock')
+                    lock.get_by_role('slider').press('End')
+                    lock.get_by_role('button',name='Lock focus').click()
+                    assert lock.get_by_role('status').inner_text()=='100 · LOCKED'
+                    assert lock.get_by_role('slider').is_disabled()
+                    lock.get_by_role('button',name='Unlock focus').click()
+                    assert lock.get_by_role('status').inner_text()=='100 · UNLOCKED'
+                    lock.get_by_role('slider').press('Home')
+                    assert lock.get_by_role('status').inner_text()=='0 · UNLOCKED'
+                    bounds=page.locator('aerolite-target-range')
+                    bounds.get_by_role('slider',name='Minimum angle').press('End')
+                    assert bounds.get_by_role('status').inner_text()=='75°–75° · span 0°'
+                    bounds.get_by_role('slider',name='Maximum angle').press('End')
+                    assert bounds.get_by_role('status').inner_text()=='75°–90° · span 15°'
+                    bounds.get_by_role('slider',name='Minimum angle').press('Home')
+                    assert bounds.get_by_role('status').inner_text()=='0°–90° · span 90°'
+                    modes=page.locator('aerolite-observation-mode-tabs')
+                    modes.get_by_role('tab',name='Survey').press('ArrowRight')
+                    assert modes.get_by_role('tab',name='Track').get_attribute('aria-selected')=='true'
+                    assert modes.get_by_role('tabpanel').inner_text()=='Track: review the target coordinates.'
+                    modes.get_by_role('tab',name='Track').press('End')
+                    assert modes.get_by_role('tabpanel').inner_text()=='Capture: prepare an exposure duration.'
+                    modes.get_by_role('tab',name='Capture').press('Home')
+                    assert modes.get_by_role('tabpanel').inner_text()=='Survey: choose a sample target.'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
