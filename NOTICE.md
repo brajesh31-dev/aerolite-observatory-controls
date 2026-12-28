@@ -1,0 +1,1 @@
+Original generated illustrations are independent observatory-instrument concepts. They are not depictions of real equipment or endorsements. The controls are educational UI components and not connected to physical equipment. No external audio or copyrighted third-party artwork included.
