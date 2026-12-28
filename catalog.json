@@ -399,13 +399,36 @@
     "tag": "aerolite-range-percentage",
     "name": "Range Percentage",
     "group": "Measurement",
-    "description": "Calculate a value’s genuine percentage within bounded minimum and maximum."
+    "description": "Calculate a value’s genuine percentage within bounded minimum and maximum.",
+    "revision": 2
   },
   {
     "slug": "numeric-keypad",
     "tag": "aerolite-numeric-keypad",
     "name": "Numeric Keypad",
     "group": "Forms",
-    "description": "Enter up to six local sample digits, preserve leading zeros, delete and clear."
+    "description": "Enter up to six local sample digits, preserve leading zeros, delete and clear.",
+    "revision": 2
+  },
+  {
+    "slug": "text-direction",
+    "tag": "aerolite-text-direction",
+    "name": "Text Direction",
+    "group": "Accessibility",
+    "description": "Render actual text direction and logical start alignment in automatic, LTR or RTL modes."
+  },
+  {
+    "slug": "motion-duration",
+    "tag": "aerolite-motion-duration",
+    "name": "Motion Duration",
+    "group": "Accessibility",
+    "description": "Control real transition duration and reverse the pointer with reduced-motion support."
+  },
+  {
+    "slug": "dock-transfer",
+    "tag": "aerolite-dock-transfer",
+    "name": "Dock Transfer",
+    "group": "Files",
+    "description": "Move one sample plate between reader and storage with actual exclusive state."
   }
 ]
