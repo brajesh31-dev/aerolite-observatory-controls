@@ -194,5 +194,26 @@
     "name": "Observation Mode Tabs",
     "group": "Navigation",
     "description": "Switch distinct content panels using three illuminated modes and keyboard navigation."
+  },
+  {
+    "slug": "notice-beacon",
+    "tag": "aerolite-notice-beacon",
+    "name": "Notice Beacon",
+    "group": "Feedback",
+    "description": "Dismiss and restore a sample notice with a physical warning jewel and focus return."
+  },
+  {
+    "slug": "observation-wizard",
+    "tag": "aerolite-observation-wizard",
+    "name": "Observation Wizard",
+    "group": "Forms",
+    "description": "Complete three steps with required inputs, back navigation and a local plan summary."
+  },
+  {
+    "slug": "plate-intake",
+    "tag": "aerolite-plate-intake",
+    "name": "Plate Intake",
+    "group": "Files",
+    "description": "Choose and decode a real local PNG, JPEG or WebP; preview and remove without upload."
   }
 ]
