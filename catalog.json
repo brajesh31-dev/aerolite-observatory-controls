@@ -323,5 +323,26 @@
     "name": "Sample Identifier Reveal",
     "group": "Accessibility",
     "description": "Reveal or re-mask a fictional sample identifier using a moving shutter."
+  },
+  {
+    "slug": "csv-sample-intake",
+    "tag": "aerolite-csv-sample-intake",
+    "name": "CSV Sample Intake",
+    "group": "Files",
+    "description": "Parse real local two-column target/seconds CSV, summarize records and preserve data on errors."
+  },
+  {
+    "slug": "angle-register",
+    "tag": "aerolite-angle-register",
+    "name": "Angle Register",
+    "group": "Measurement",
+    "description": "Convert signed decimal degrees to degrees, arcminutes and rounded arcseconds."
+  },
+  {
+    "slug": "adjustment-history",
+    "tag": "aerolite-adjustment-history",
+    "name": "Adjustment History",
+    "group": "Records",
+    "description": "Adjust a bounded value, undo/redo revisions and discard redo after a new change."
   }
 ]
