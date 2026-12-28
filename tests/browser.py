@@ -205,6 +205,38 @@ try:
                     assert modes.get_by_role('tabpanel').inner_text()=='Capture: prepare an exposure duration.'
                     modes.get_by_role('tab',name='Capture').press('Home')
                     assert modes.get_by_role('tabpanel').inner_text()=='Survey: choose a sample target.'
+                if len(catalog)>=30:
+                    notice=page.locator('aerolite-notice-beacon')
+                    notice.get_by_role('button',name='Dismiss').click()
+                    assert notice.locator('output').inner_text()=='0 active notices'
+                    assert notice.evaluate('(h)=>h.shadowRoot.activeElement.id')=='restore'
+                    notice.get_by_role('button',name='Restore notice').click()
+                    assert notice.locator('output').inner_text()=='1 active notice'
+                    assert notice.evaluate('(h)=>h.shadowRoot.activeElement.id')=='dismiss'
+                    wizard=page.locator('aerolite-observation-wizard')
+                    assert wizard.get_by_role('button',name='Next').is_disabled()
+                    wizard.get_by_label('Target name').fill('Vega')
+                    wizard.get_by_role('button',name='Next').click()
+                    wizard.get_by_label('Exposure seconds').fill('0')
+                    assert wizard.get_by_role('button',name='Next').is_disabled()
+                    wizard.get_by_label('Exposure seconds').fill('20')
+                    wizard.get_by_role('button',name='Next').click()
+                    assert wizard.locator('#summary').inner_text()=='Vega · 20 seconds'
+                    wizard.get_by_role('button',name='Back').click()
+                    assert wizard.get_by_label('Exposure seconds').input_value()=='20'
+                    wizard.get_by_role('button',name='Next').click()
+                    wizard.get_by_role('button',name='Finish').click()
+                    assert wizard.get_by_role('status').inner_text()=='Local plan ready; nothing sent'
+                    plate=page.locator('aerolite-plate-intake')
+                    plate.locator('input[type=file]').set_input_files(root/'assets/sky-field.webp')
+                    page.wait_for_function("document.querySelector('aerolite-plate-intake').shadowRoot.querySelector('output').textContent.includes('loaded locally')")
+                    assert plate.get_by_role('status').inner_text()=='275 × 275 px · loaded locally'
+                    plate.locator('input[type=file]').set_input_files({'name':'invalid.txt','mimeType':'text/plain','buffer':b'invalid'})
+                    assert 'prior plate preserved' in plate.get_by_role('status').inner_text()
+                    assert plate.locator('.preview').is_visible()
+                    plate.get_by_role('button',name='Remove image').click()
+                    assert plate.get_by_role('status').inner_text()=='No plate loaded'
+                    assert not plate.locator('.preview').is_visible()
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
