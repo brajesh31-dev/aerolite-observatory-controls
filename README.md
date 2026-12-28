@@ -54,8 +54,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [CSV Sample Intake](controls/csv-sample-intake.mjs) — Parse real local two-column target/seconds CSV, summarize records and preserve data on errors.
 - [Angle Register](controls/angle-register.mjs) — Convert signed decimal degrees to degrees, arcminutes and rounded arcseconds.
 - [Adjustment History](controls/adjustment-history.mjs) — Adjust a bounded value, undo/redo revisions and discard redo after a new change.
-
-Target: 61 original controls. Current development builds are not final releases.
+- [Calendar Span](controls/calendar-span.mjs) — Compute actual UTC calendar-day differences with leap-day and reversed-date handling.
+- [Data Size](controls/data-size.mjs) — Convert exact byte counts to binary KiB, MiB, GiB or decimal MB.
+- [Two-panel Split](controls/two-panel-split.mjs) — Resize a real two-pane console with bounded keyboard-accessible adjustment.
 
 ## Local development
 Serve the repository via `python -m http.server 8000`. Run `node --test tests/*.test.mjs` for source checks. Each control is a self-contained native custom element module with embedded original WebP layers and no runtime dependencies.
