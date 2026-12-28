@@ -30,6 +30,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Caliper Unit Converter](controls/caliper-unit-converter.mjs) — Move a precision jaw, convert millimeters to inches and reverse across bounded values.
 - [Aperture Ratio](controls/aperture-ratio.mjs) — Calculate focal ratio from focal length and aperture, with a moving iris visualization.
 - [Field of View](controls/field-of-view.mjs) — Estimate true angular field from apparent angle and magnification, with moving reticle.
+- [Focus Lock](controls/focus-lock.mjs) — Lock and unlock a fine-focus slider with a physical latch and retained value.
+- [Target Range](controls/target-range.mjs) — Adjust bounded minimum and maximum angles with two independently moving stops.
+- [Observation Mode Tabs](controls/observation-mode-tabs.mjs) — Switch distinct content panels using three illuminated modes and keyboard navigation.
 
 Target: 61 original controls. Current development builds are not final releases.
 
