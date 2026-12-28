@@ -21,6 +21,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Observation Date](controls/observation-date.mjs) — Step or choose an actual calendar date with leap-day and boundary handling.
 - [UTC Offset Clock](controls/utc-offset-clock.mjs) — Convert UTC time to selected fixed offsets with dual pointers and day rollover.
 - [Session Duration](controls/session-duration.mjs) — Calculate usable minutes for overnight sessions, subtract a break and reject invalid durations.
+- [Observation Checklist](controls/observation-checklist.mjs) — Three individually tracked tasks with a native mixed-state master and lit indicators.
+- [Target Priority](controls/target-priority.mjs) — Reorder three sample targets with actual moving tokens and bounded up/down actions.
+- [Observation Export](controls/observation-export.mjs) — Download real sample JSON or CSV records, with optional notes and cartridge movement.
 
 Target: 61 original controls. Current development builds are not final releases.
 
