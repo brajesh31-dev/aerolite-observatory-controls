@@ -433,6 +433,27 @@ try:
                     assert keypad.get_by_role('status').inner_text()=='00123 · 5/6 digits'
                     keypad.get_by_role('button',name='Clear').click()
                     assert keypad.get_by_role('status').inner_text()=='No digits'
+                if len(catalog)>=60:
+                    direction=page.locator('aerolite-text-direction')
+                    direction.get_by_role('textbox').fill('مرحبا')
+                    assert direction.get_by_role('status').inner_text()=='Auto · RTL'
+                    direction.get_by_label('Text direction').select_option('ltr')
+                    assert direction.get_by_role('status').inner_text()=='LTR · LTR'
+                    assert direction.locator('.sample').evaluate("(el)=>getComputedStyle(el).direction")=='ltr'
+                    duration=page.locator('aerolite-motion-duration')
+                    duration.get_by_role('slider').press('End')
+                    duration.get_by_role('button',name='Move forward').click()
+                    assert duration.get_by_role('status').inner_text()=='1500 ms · end'
+                    effective=duration.locator('.needle').evaluate("(el)=>getComputedStyle(el).transitionDuration")
+                    assert effective==('0s' if motion=='reduce' else '1.5s')
+                    duration.get_by_role('button',name='Move back').click()
+                    assert duration.get_by_role('status').inner_text()=='1500 ms · start'
+                    dock=page.locator('aerolite-dock-transfer')
+                    dock.get_by_role('button',name='Load reader').click()
+                    assert dock.get_by_role('status').inner_text()=='Plate A in reader'
+                    assert dock.get_by_role('button',name='Load reader').is_disabled()
+                    dock.get_by_role('button',name='Return to storage').click()
+                    assert dock.get_by_role('status').inner_text()=='Plate A in storage'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
