@@ -236,5 +236,26 @@
     "name": "Plate Comparison",
     "group": "Optics",
     "description": "Reveal a contrast-processed original star image with a reversible physical divider."
+  },
+  {
+    "slug": "session-tag-editor",
+    "tag": "aerolite-session-tag-editor",
+    "name": "Session Tag Editor",
+    "group": "Forms",
+    "description": "Add up to three unique local tags, remove them, and animate their physical rack positions."
+  },
+  {
+    "slug": "command-palette",
+    "tag": "aerolite-command-palette",
+    "name": "Command Palette",
+    "group": "Navigation",
+    "description": "Filter sample local commands, navigate with arrow keys and select a demo action."
+  },
+  {
+    "slug": "inspection-accordion",
+    "tag": "aerolite-inspection-accordion",
+    "name": "Inspection Accordion",
+    "group": "Navigation",
+    "description": "Open and close independent inspection compartments with native keyboard disclosures."
   }
 ]
