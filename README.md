@@ -48,6 +48,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Shortcut Recorder](controls/shortcut-recorder.mjs) — Record a local focused key combination; Escape cancels and Clear removes it.
 - [Contrast Preview](controls/contrast-preview.mjs) — Calculate relative-luminance contrast and show the actual foreground/background combinations.
 - [Reading Zoom](controls/reading-zoom.mjs) — Resize actual sample text from 12 to 28px with an articulated optical loupe.
+- [Inline Label Editor](controls/inline-label-editor.mjs) — Edit a real local label with save, cancel, Escape and focus recovery.
+- [Character Tally](controls/character-tally.mjs) — Count Unicode code points and whitespace-separated words in a local caption.
+- [Sample Identifier Reveal](controls/sample-identifier-reveal.mjs) — Reveal or re-mask a fictional sample identifier using a moving shutter.
 
 Target: 61 original controls. Current development builds are not final releases.
 
