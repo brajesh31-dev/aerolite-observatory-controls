@@ -42,6 +42,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Session Tag Editor](controls/session-tag-editor.mjs) — Add up to three unique local tags, remove them, and animate their physical rack positions.
 - [Command Palette](controls/command-palette.mjs) — Filter sample local commands, navigate with arrow keys and select a demo action.
 - [Inspection Accordion](controls/inspection-accordion.mjs) — Open and close independent inspection compartments with native keyboard disclosures.
+- [Record Sorter](controls/record-sorter.mjs) — Sort synthetic records by name or exposure, reverse order and see moving physical labels.
+- [Page Counter](controls/page-counter.mjs) — Navigate three pages of sample observation records with bounded previous and next actions.
+- [Plate File Queue](controls/plate-file-queue.mjs) — Queue up to three local image file names, ignore invalid and duplicate files, and remove entries.
 
 Target: 61 original controls. Current development builds are not final releases.
 
