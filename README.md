@@ -39,6 +39,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Pan Joystick](controls/pan-joystick.mjs) — Drag or use arrows to move a two-axis mechanical knob and read bounded coordinates.
 - [Alignment Tolerance](controls/alignment-tolerance.mjs) — Compute radial deviation from X/Y offsets and indicate whether it meets a chosen limit.
 - [Plate Comparison](controls/plate-comparison.mjs) — Reveal a contrast-processed original star image with a reversible physical divider.
+- [Session Tag Editor](controls/session-tag-editor.mjs) — Add up to three unique local tags, remove them, and animate their physical rack positions.
+- [Command Palette](controls/command-palette.mjs) — Filter sample local commands, navigate with arrow keys and select a demo action.
+- [Inspection Accordion](controls/inspection-accordion.mjs) — Open and close independent inspection compartments with native keyboard disclosures.
 
 Target: 61 original controls. Current development builds are not final releases.
 
