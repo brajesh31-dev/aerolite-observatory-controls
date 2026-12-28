@@ -95,7 +95,7 @@ try:
                     coord.get_by_role('button').click()
                     page.wait_for_function("document.querySelector('aerolite-coordinate-plate').shadowRoot.querySelector('output').textContent.startsWith('Copied:')")
                     assert page.evaluate('navigator.clipboard.readText()')=='RA 12.75h · DEC +10.25°'
-                page.get_by_role('searchbox').fill('focus travel');assert page.locator('.control-card:visible').count()==1
+                page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
                 context.close()
