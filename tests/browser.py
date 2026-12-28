@@ -140,6 +140,27 @@ try:
                     export.get_by_role('combobox').select_option('csv')
                     with page.expect_download() as event: export.get_by_role('button').click()
                     assert event.value.path().read_text()=='target,exposure_seconds\n"Vega","30"\n"Altair","45"\n'
+                if len(catalog)>=21:
+                    bracket=page.locator('aerolite-exposure-bracket')
+                    assert bracket.get_by_role('status').inner_text()=='4s / 8s / 16s'
+                    bracket.get_by_label('Base seconds').fill('4')
+                    bracket.get_by_label('EV separation').select_option('2')
+                    assert bracket.get_by_role('status').inner_text()=='1s / 4s / 16s'
+                    bracket.get_by_label('Base seconds').fill('0')
+                    assert bracket.get_by_role('status').inner_text()=='Enter 0.25–120 seconds'
+                    lens=page.locator('aerolite-optical-magnifier')
+                    lens.get_by_role('slider').press('End')
+                    assert lens.get_by_role('status').inner_text()=='5× · X 50 · Y 50'
+                    lens.get_by_role('button').press('ArrowRight')
+                    assert lens.get_by_role('status').inner_text()=='5× · X 55 · Y 50'
+                    lens.get_by_role('button').press('Home')
+                    assert lens.get_by_role('status').inner_text()=='5× · X 50 · Y 50'
+                    spectrum=page.locator('aerolite-spectral-balance')
+                    assert spectrum.get_by_role('status').inner_text()=='#8040FF'
+                    for color in ('Red','Green','Blue'): spectrum.get_by_role('slider',name=color).press('Home')
+                    assert spectrum.get_by_role('status').inner_text()=='#000000'
+                    for color in ('Red','Green','Blue'): spectrum.get_by_role('slider',name=color).press('End')
+                    assert spectrum.get_by_role('status').inner_text()=='#FFFFFF'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
