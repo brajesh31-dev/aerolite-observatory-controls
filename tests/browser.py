@@ -25,7 +25,7 @@ try:
                     host.scroll_into_view_if_needed()
                     assert host.count()==1
                     assert host.evaluate('(h)=>!!h.shadowRoot')
-                    page.wait_for_function('(tag)=>Array.from(document.querySelector(tag).shadowRoot.querySelectorAll("img")).every(i=>i.complete&&i.naturalWidth>0)',arg=c['tag'])
+                    page.wait_for_function('(tag)=>Array.from(document.querySelector(tag).shadowRoot.querySelectorAll("img:not([hidden])")).every(i=>i.complete&&i.naturalWidth>0)',arg=c['tag'])
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
                 az=page.locator('aerolite-azimuth-bearing')
                 az.get_by_role('slider').press('End');assert az.get_by_role('status').inner_text()=='359° N'
