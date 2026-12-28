@@ -173,5 +173,26 @@
     "name": "Field of View",
     "group": "Measurement",
     "description": "Estimate true angular field from apparent angle and magnification, with moving reticle."
+  },
+  {
+    "slug": "focus-lock",
+    "tag": "aerolite-focus-lock",
+    "name": "Focus Lock",
+    "group": "Mechanisms",
+    "description": "Lock and unlock a fine-focus slider with a physical latch and retained value."
+  },
+  {
+    "slug": "target-range",
+    "tag": "aerolite-target-range",
+    "name": "Target Range",
+    "group": "Navigation",
+    "description": "Adjust bounded minimum and maximum angles with two independently moving stops."
+  },
+  {
+    "slug": "observation-mode-tabs",
+    "tag": "aerolite-observation-mode-tabs",
+    "name": "Observation Mode Tabs",
+    "group": "Navigation",
+    "description": "Switch distinct content panels using three illuminated modes and keyboard navigation."
   }
 ]
