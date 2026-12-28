@@ -45,6 +45,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Record Sorter](controls/record-sorter.mjs) — Sort synthetic records by name or exposure, reverse order and see moving physical labels.
 - [Page Counter](controls/page-counter.mjs) — Navigate three pages of sample observation records with bounded previous and next actions.
 - [Plate File Queue](controls/plate-file-queue.mjs) — Queue up to three local image file names, ignore invalid and duplicate files, and remove entries.
+- [Shortcut Recorder](controls/shortcut-recorder.mjs) — Record a local focused key combination; Escape cancels and Clear removes it.
+- [Contrast Preview](controls/contrast-preview.mjs) — Calculate relative-luminance contrast and show the actual foreground/background combinations.
+- [Reading Zoom](controls/reading-zoom.mjs) — Resize actual sample text from 12 to 28px with an articulated optical loupe.
 
 Target: 61 original controls. Current development builds are not final releases.
 
