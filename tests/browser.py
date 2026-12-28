@@ -117,6 +117,29 @@ try:
                     assert duration.get_by_role('status').inner_text()=='Break exceeds session'
                     duration.get_by_label('Break (min)').fill('30')
                     assert duration.get_by_role('status').inner_text()=='3h 30m · usable'
+                if len(catalog)>=18:
+                    checklist=page.locator('aerolite-observation-checklist')
+                    checklist.get_by_role('checkbox',name='Calibrate optics').check()
+                    assert checklist.get_by_role('status').inner_text()=='1 of 3 ready'
+                    assert checklist.get_by_role('checkbox',name='Mark all ready').evaluate('(el)=>el.indeterminate')
+                    checklist.get_by_role('checkbox',name='Mark all ready').check()
+                    assert checklist.get_by_role('status').inner_text()=='3 of 3 ready'
+                    checklist.get_by_role('checkbox',name='Mark all ready').uncheck()
+                    assert checklist.get_by_role('status').inner_text()=='0 of 3 ready'
+                    priority=page.locator('aerolite-target-priority')
+                    priority.get_by_role('combobox').select_option('Rigel')
+                    priority.get_by_role('button',name='Move target up').click()
+                    assert priority.get_by_role('status').inner_text()=='Vega → Rigel → Altair'
+                    priority.get_by_role('button',name='Move target down').click()
+                    assert priority.get_by_role('status').inner_text()=='Vega → Altair → Rigel'
+                    export=page.locator('aerolite-observation-export')
+                    with page.expect_download() as event: export.get_by_role('button').click()
+                    rows=json.loads(event.value.path().read_text())
+                    assert rows[0]['target']=='Vega' and rows[1]['exposure_seconds']==45 and 'notes' in rows[0]
+                    export.get_by_role('checkbox',name='Include notes').uncheck()
+                    export.get_by_role('combobox').select_option('csv')
+                    with page.expect_download() as event: export.get_by_role('button').click()
+                    assert event.value.path().read_text()=='target,exposure_seconds\n"Vega","30"\n"Altair","45"\n'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
