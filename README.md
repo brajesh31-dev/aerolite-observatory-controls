@@ -6,9 +6,18 @@ Original, independently packaged web components inspired by optical instruments 
 ![Dome instrument concept](assets/dome-frame.webp)
 
 ## Current catalogue
-- Azimuth Bearing — calibrated 0–359° pointer and cardinal output.
-- Dome Aperture — reversible mechanical open/close.
-- Focus Travel — 0–100 mm moving carriage.
+- [Azimuth Bearing](controls/azimuth-bearing.mjs) — A reversible mechanical compass needle with accurate 0–359° bearing and cardinal output.
+- [Dome Aperture](controls/dome-aperture.mjs) — An interruptible shutter mechanism with open and closed states.
+- [Focus Travel](controls/focus-travel.mjs) — A calibrated 0–100 mm focus rail with moving carriage and keyboard control.
+- [Objective Selector](controls/objective-selector.mjs) — Select 10×, 25× or 50× and rotate the physical lens turret.
+- [Elevation Angle](controls/elevation-angle.mjs) — Enter or step a bounded 0–90° elevation, with a moving precision arm.
+- [Observation Channels](controls/observation-channels.mjs) — Toggle four independent channels, with illuminated state indicators and live count.
+- [Exposure Timer](controls/exposure-timer.mjs) — A real 1–120 second countdown with pause, resume, mechanical pointer and reset.
+- [Filter Wheel](controls/filter-wheel.mjs) — Rotate the four-position holder and preview amber, blue, green or clear filter glass.
+- [Sky Tile Navigator](controls/sky-tile-navigator.mjs) — Move the optical finder across seven-by-seven coordinates with pointer or keyboard.
+- [Star Catalogue Search](controls/star-catalogue-search.mjs) — Filter sample star names, choose a result and expose its moving index card.
+- [Session Notes](controls/session-notes.mjs) — Record a local note, save, clear and undo with a hinged cover.
+- [Coordinate Plate](controls/coordinate-plate.mjs) — Validate right ascension and declination and copy the precise formatted coordinates.
 
 Target: 61 original controls. Current development builds are not final releases.
 
