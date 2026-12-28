@@ -62,6 +62,28 @@
     "tag": "aerolite-sky-tile-navigator",
     "name": "Sky Tile Navigator",
     "group": "Navigation",
-    "description": "Move the optical finder across seven-by-seven coordinates with pointer or keyboard."
+    "description": "Move the optical finder across seven-by-seven coordinates with pointer or keyboard.",
+    "revision": "2"
+  },
+  {
+    "slug": "star-catalogue-search",
+    "tag": "aerolite-star-catalogue-search",
+    "name": "Star Catalogue Search",
+    "group": "Records",
+    "description": "Filter sample star names, choose a result and expose its moving index card."
+  },
+  {
+    "slug": "session-notes",
+    "tag": "aerolite-session-notes",
+    "name": "Session Notes",
+    "group": "Records",
+    "description": "Record a local note, save, clear and undo with a hinged cover."
+  },
+  {
+    "slug": "coordinate-plate",
+    "tag": "aerolite-coordinate-plate",
+    "name": "Coordinate Plate",
+    "group": "Records",
+    "description": "Validate right ascension and declination and copy the precise formatted coordinates."
   }
 ]
