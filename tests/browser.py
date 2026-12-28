@@ -454,6 +454,19 @@ try:
                     assert dock.get_by_role('button',name='Load reader').is_disabled()
                     dock.get_by_role('button',name='Return to storage').click()
                     assert dock.get_by_role('status').inner_text()=='Plate A in storage'
+                if len(catalog)>=61:
+                    rec=page.locator('aerolite-record-terminal')
+                    rec.get_by_role('button',name='Save record').click()
+                    assert rec.get_by_role('status').inner_text()=='No saved record'
+                    rec.get_by_label('Target name').fill('Vega')
+                    rec.get_by_label('Exposure seconds').fill('45')
+                    rec.get_by_label('Condition').select_option('Partial cloud')
+                    rec.get_by_role('button',name='Save record').click()
+                    assert rec.get_by_role('status').inner_text()=='Vega · 45s · Partial cloud'
+                    rec.get_by_label('Target name').fill('Altair')
+                    assert rec.get_by_role('status').inner_text()=='Vega · 45s · Partial cloud'
+                    rec.get_by_role('button',name='Clear record').click()
+                    assert rec.get_by_role('status').inner_text()=='No saved record'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
