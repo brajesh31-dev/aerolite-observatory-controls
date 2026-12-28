@@ -18,6 +18,9 @@ Original, independently packaged web components inspired by optical instruments 
 - [Star Catalogue Search](controls/star-catalogue-search.mjs) — Filter sample star names, choose a result and expose its moving index card.
 - [Session Notes](controls/session-notes.mjs) — Record a local note, save, clear and undo with a hinged cover.
 - [Coordinate Plate](controls/coordinate-plate.mjs) — Validate right ascension and declination and copy the precise formatted coordinates.
+- [Observation Date](controls/observation-date.mjs) — Step or choose an actual calendar date with leap-day and boundary handling.
+- [UTC Offset Clock](controls/utc-offset-clock.mjs) — Convert UTC time to selected fixed offsets with dual pointers and day rollover.
+- [Session Duration](controls/session-duration.mjs) — Calculate usable minutes for overnight sessions, subtract a break and reject invalid durations.
 
 Target: 61 original controls. Current development builds are not final releases.
 
