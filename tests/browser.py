@@ -307,6 +307,27 @@ try:
                     assert q.get_by_role('status').inner_text()=='3 of 3 queued · 1 ignored'
                     q.get_by_role('button',name='Remove sky-field.webp').click()
                     assert q.get_by_role('status').inner_text()=='2 of 3 queued'
+                if len(catalog)>=42:
+                    shortcut=page.locator('aerolite-shortcut-recorder')
+                    shortcut.get_by_role('button',name='Record shortcut').click()
+                    shortcut.get_by_role('button',name='Press keys…').press('Shift+J')
+                    assert shortcut.get_by_role('status').inner_text()=='Shift + J'
+                    shortcut.get_by_role('button',name='Record shortcut').click()
+                    shortcut.get_by_role('button',name='Press keys…').press('Escape')
+                    assert shortcut.get_by_role('status').inner_text()=='Cancelled · Shift + J'
+                    shortcut.get_by_role('button',name='Clear').click()
+                    assert shortcut.get_by_role('status').inner_text()=='No shortcut'
+                    contrast=page.locator('aerolite-contrast-preview')
+                    assert contrast.get_by_role('status').inner_text()=='21.00:1 · AA normal text'
+                    contrast.get_by_label('Background').fill('#000000')
+                    assert contrast.get_by_role('status').inner_text()=='1.00:1 · Below AA normal text'
+                    contrast.get_by_label('Background').fill('#ffffff')
+                    assert contrast.get_by_role('status').inner_text()=='21.00:1 · AA normal text'
+                    zoom=page.locator('aerolite-reading-zoom')
+                    zoom.get_by_role('slider').press('End')
+                    assert zoom.get_by_role('status').inner_text()=='28 px'
+                    zoom.get_by_role('slider').press('Home')
+                    assert zoom.get_by_role('status').inner_text()=='12 px'
                 page.get_by_role('searchbox',name='Search controls').fill('focus travel');assert page.locator('.control-card:visible').count()==1
                 page.get_by_role('button',name='Reset filters').click();assert page.locator('.control-card:visible').count()==len(catalog)
                 print(f'PASS {w}px/{motion}: {len(catalog)} decoded controls; representative mechanical interactions and reversals, filters, no overflow')
