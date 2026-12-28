@@ -430,5 +430,12 @@
     "name": "Dock Transfer",
     "group": "Files",
     "description": "Move one sample plate between reader and storage with actual exclusive state."
+  },
+  {
+    "slug": "record-terminal",
+    "tag": "aerolite-record-terminal",
+    "name": "Record Terminal",
+    "group": "Forms",
+    "description": "Validate and save a local observation snapshot with an animated record cartridge."
   }
 ]
